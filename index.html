@@ -14,9 +14,9 @@
   --grid:#E4DFD3;
   --shadow:none;
   --r:8px;
-  --serif:"Songti SC","Noto Serif SC",Georgia,"Times New Roman",serif;
-  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-  --mono:"SF Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:"PingFang SC",-apple-system,BlinkMacSystemFont,"Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --serif:var(--sans);
+  --mono:var(--sans);
 }
 html[data-theme="dark"]{
   --bg:#262624; --surface:#30302E; --surface-2:#2A2A28; --surface-3:#383836;
