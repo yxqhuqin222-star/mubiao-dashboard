@@ -1,0 +1,1243 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>27 年经营标 · 看板</title>
+<style>
+:root{
+  --bg:#F0EEE6; --surface:#FAF9F4; --surface-2:#F5F2EA; --surface-3:#EDE9DE;
+  --border:#DCD6C8; --border-strong:#C8C0AE;
+  --text:#1B1A18; --text-2:#4F4B44; --muted:#7A756B;
+  --accent:#C15F3C; --accent-soft:#F0DCD2; --accent-text:#8F4227;
+  --pos:#4F7A5E; --neg:#A34A3A;
+  --grid:#E4DFD3;
+  --shadow:none;
+  --r:8px;
+  --serif:"Songti SC","Noto Serif SC",Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --mono:"SF Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+html[data-theme="dark"]{
+  --bg:#262624; --surface:#30302E; --surface-2:#2A2A28; --surface-3:#383836;
+  --border:#45443F; --border-strong:#57564F;
+  --text:#F0EEE6; --text-2:#D6D2C8; --muted:#A29D92;
+  --accent:#D97757; --accent-soft:#3D2C25; --accent-text:#EBA184;
+  --pos:#8FB89B; --neg:#E08C79;
+  --grid:#3C3C39;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--text); font-family:var(--sans);
+  font-size:13px; line-height:1.55; -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;font-size:inherit;color:inherit}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+
+.wrap{max-width:1440px;margin:0 auto;padding:0 20px 56px}
+
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.top-in{max-width:1440px;margin:0 auto;padding:14px 20px 0;display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:10px;padding-bottom:12px}
+.brand h1{font-family:var(--serif);font-weight:600;font-size:19px;letter-spacing:.01em;margin:0}
+.brand .src{color:var(--muted);font-size:11px}
+.tabs{display:flex;gap:2px;margin-left:auto}
+.tab{
+  appearance:none;background:none;border:0;border-bottom:2px solid transparent;
+  padding:8px 14px 12px;color:var(--text-2);cursor:pointer;font-size:13px;border-radius:0
+}
+.tab:hover{color:var(--text);background:color-mix(in srgb,var(--surface-2) 60%,transparent)}
+.tab[aria-selected="true"]{color:var(--text);border-bottom-color:var(--accent);font-weight:600}
+.icon-btn{
+  appearance:none;background:var(--surface);border:1px solid var(--border);
+  width:30px;height:30px;border-radius:6px;cursor:pointer;display:grid;place-items:center;
+  color:var(--text-2);margin-bottom:8px
+}
+.icon-btn:hover{border-color:var(--border-strong);color:var(--text)}
+
+/* ---------- toolbar ---------- */
+.toolbar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 12px;margin:18px 0 14px}
+.fld{display:flex;flex-direction:column;gap:4px;min-width:0}
+.fld > label{font-size:11px;color:var(--muted);letter-spacing:.02em}
+.toolbar .spacer{flex:1 1 auto}
+
+/* multiselect */
+.ms{position:relative}
+.ms-trigger{
+  appearance:none;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
+  height:32px;padding:0 26px 0 10px;min-width:132px;max-width:260px;text-align:left;cursor:pointer;
+  display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative
+}
+.ms-trigger:hover{border-color:var(--border-strong)}
+.ms-trigger[aria-expanded="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.ms-trigger .ph{color:var(--muted)}
+.ms-trigger::after{content:"";position:absolute;right:10px;top:13px;width:5px;height:5px;border-right:1.4px solid var(--muted);border-bottom:1.4px solid var(--muted);transform:rotate(45deg)}
+.ms-panel{
+  position:absolute;top:calc(100% + 4px);left:0;z-index:60;width:268px;display:none;
+  background:var(--surface);border:1px solid var(--border-strong);border-radius:10px;
+  box-shadow:0 10px 28px rgba(30,26,20,.14);padding:8px
+}
+.ms-panel.open{display:block}
+.ms-search{
+  width:100%;height:28px;border:1px solid var(--border);border-radius:6px;background:var(--surface-2);
+  padding:0 8px;font-family:inherit;font-size:12px;color:var(--text);outline:none
+}
+.ms-search:focus{border-color:var(--accent)}
+.ms-actions{display:flex;gap:8px;padding:6px 2px 4px;border-bottom:1px solid var(--border);margin-bottom:4px}
+.link-btn{appearance:none;background:none;border:0;padding:0;color:var(--accent-text);cursor:pointer;font-size:11.5px}
+.link-btn:hover{text-decoration:underline}
+.link-btn:disabled{color:var(--muted);cursor:not-allowed;text-decoration:none}
+.ms-list{max-height:250px;overflow:auto;margin:0 -2px}
+.ms-opt{display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:5px;cursor:pointer;font-size:12.5px}
+.ms-opt:hover{background:var(--surface-2)}
+.ms-opt input{accent-color:var(--accent);margin:0;width:13px;height:13px}
+.ms-empty{padding:10px 6px;color:var(--muted);font-size:12px}
+
+.date-in{
+  height:32px;border:1px solid var(--border);border-radius:var(--r);background:var(--surface);
+  padding:0 8px;font-family:var(--mono);font-size:12px;color:var(--text);outline:none
+}
+.date-in:focus{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.range{display:flex;align-items:center;gap:6px}
+.range span{color:var(--muted);font-size:11px}
+
+.btn{
+  appearance:none;height:32px;padding:0 12px;border-radius:var(--r);cursor:pointer;
+  border:1px solid var(--border);background:var(--surface);color:var(--text);
+  display:inline-flex;align-items:center;gap:6px;white-space:nowrap
+}
+.btn:hover{border-color:var(--border-strong);background:var(--surface-2)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{filter:brightness(1.05)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn .count{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.btn.primary .count{color:rgba(255,255,255,.8)}
+
+/* ---------- kpi ---------- */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:12px 14px 11px}
+.kpi .k{font-size:11.5px;color:var(--muted);display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.kpi .v{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:24px;line-height:1.25;margin-top:3px;letter-spacing:-.02em}
+.kpi .v.sm{font-size:21px}
+.kpi .s{font-size:11px;color:var(--muted);margin-top:2px}
+.kpi .s .up{color:var(--pos)}
+.neg{color:var(--neg)}
+
+/* ---------- panels ---------- */
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);margin-bottom:14px}
+.panel-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--border)}
+.panel-head h2{font-family:var(--serif);font-size:14px;font-weight:600;margin:0;letter-spacing:.01em}
+.panel-head .hint{font-size:11px;color:var(--muted)}
+.panel-head .right{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.body{padding:14px}
+
+.seg{display:inline-flex;max-width:100%;border:1px solid var(--border);border-radius:var(--r);overflow-x:auto;overflow-y:hidden;background:var(--surface-2);scrollbar-width:thin}
+.seg::-webkit-scrollbar{height:4px}
+.seg::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:2px}
+.seg button{appearance:none;background:none;border:0;padding:5px 9px;font-size:11.5px;color:var(--text-2);cursor:pointer;border-right:1px solid var(--border);flex:0 0 auto;white-space:nowrap}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--text);font-weight:600;box-shadow:inset 0 -2px 0 var(--accent)}
+
+select.compact-sel{
+  height:28px;border:1px solid var(--border);border-radius:6px;background:var(--surface-2);
+  color:var(--text);font-size:12px;padding:0 6px;font-family:inherit
+}
+
+/* chart */
+.chart{display:flex;gap:0;align-items:stretch}
+.chart-axis{flex:0 0 52px;position:relative}
+.chart-axis svg{display:block}
+.chart-scroll{flex:1 1 auto;overflow-x:auto;overflow-y:hidden;padding-bottom:2px}
+.chart-scroll svg{display:block}
+.legend{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.lg{
+  appearance:none;border:1px solid var(--border);background:var(--surface-2);border-radius:20px;
+  padding:3px 9px 3px 7px;font-size:11.5px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:var(--text-2)
+}
+.lg i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.lg[aria-pressed="false"]{opacity:.45;text-decoration:line-through}
+.lg:hover{border-color:var(--border-strong)}
+
+/* table */
+.table-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fields-wrap{position:relative}
+.fields-panel{
+  position:absolute;right:0;top:calc(100% + 6px);z-index:55;width:430px;max-width:calc(100vw - 40px);
+  background:var(--surface);border:1px solid var(--border-strong);border-radius:10px;
+  box-shadow:0 12px 30px rgba(30,26,20,.16);padding:12px;display:none
+}
+.fields-panel.open{display:block}
+.fields-panel h3{font-size:11px;color:var(--muted);font-weight:500;margin:10px 0 6px;letter-spacing:.03em}
+.fields-panel h3:first-child{margin-top:0}
+.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px}
+.f-opt{display:flex;align-items:center;gap:7px;padding:4px 5px;border-radius:5px;font-size:12.5px;cursor:pointer}
+.f-opt:hover{background:var(--surface-2)}
+.f-opt input{accent-color:var(--accent);margin:0;width:13px;height:13px}
+.f-opt.locked{color:var(--muted)}
+.f-fixed{font-size:10px;color:var(--muted);border:1px solid var(--border);border-radius:3px;padding:0 3px}
+
+.table-scroll{overflow:auto;max-height:60vh;border-top:1px solid var(--border)}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:12.5px}
+thead th{
+  position:sticky;top:0;z-index:5;background:var(--surface-2);text-align:left;font-weight:600;
+  color:var(--text-2);padding:0;border-bottom:1px solid var(--border-strong);white-space:nowrap
+}
+thead th button{
+  appearance:none;background:none;border:0;width:100%;padding:8px 10px;text-align:inherit;
+  font:inherit;color:inherit;cursor:pointer;display:flex;align-items:center;gap:4px
+}
+thead th button:hover{background:var(--surface-3)}
+th.num button,td.num{text-align:right}
+th.num button{justify-content:flex-end}
+th .arrow{font-size:9px;color:var(--accent);opacity:0}
+th[aria-sort] .arrow{opacity:1}
+tbody td{padding:6px 10px;border-bottom:1px solid var(--grid);white-space:nowrap}
+tbody tr:hover td{background:var(--surface-2)}
+tbody tr.zero td{color:var(--muted)}
+td.dim{color:var(--text)}
+.tag{display:inline-block;padding:1px 6px;border-radius:4px;font-size:11.5px;background:var(--surface-3);color:var(--text-2);border:1px solid var(--border)}
+tfoot td{
+  position:sticky;bottom:0;background:var(--surface-3);font-weight:600;padding:8px 10px;
+  border-top:1px solid var(--border-strong);white-space:nowrap
+}
+.empty{padding:40px 14px;text-align:center;color:var(--muted);font-size:12.5px}
+.footnote{font-size:11px;color:var(--muted);padding:8px 14px;border-top:1px solid var(--border);display:flex;gap:14px;flex-wrap:wrap}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,12px);opacity:0;pointer-events:none;
+  background:var(--text);color:var(--bg);padding:8px 14px;border-radius:6px;font-size:12px;z-index:100;transition:.18s
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:900px){
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .brand{width:100%}
+  .tabs{margin-left:0}
+  .f-grid{grid-template-columns:1fr}
+  .panel-head .right{width:100%;margin-left:0}
+  .toolbar{margin-top:14px}
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="top-in">
+    <div class="brand">
+      <h1>27 年经营标</h1>
+      <span class="src" id="src-note">本地看板</span>
+    </div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <button class="icon-btn" id="theme-btn" title="切换深色 / 浅色" aria-label="切换深色或浅色主题">◐</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="toolbar" id="toolbar"></div>
+  <div class="kpis" id="kpis"></div>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2 id="chart-title">量级分布</h2>
+      <span class="hint" id="chart-hint"></span>
+      <div class="right">
+        <div class="seg" id="chart-metrics" role="group" aria-label="图表指标"></div>
+      </div>
+    </div>
+    <div class="body">
+      <div class="chart">
+        <div class="chart-axis" id="chart-axis"></div>
+        <div class="chart-scroll" id="chart-scroll"></div>
+      </div>
+      <div class="legend" id="legend"></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>明细</h2>
+      <span class="hint" id="row-count"></span>
+      <div class="right table-tools">
+        <div class="seg" id="unit-toggle" role="group" aria-label="数字单位">
+          <button data-unit="compact" aria-pressed="true">紧凑</button>
+          <button data-unit="raw" aria-pressed="false">原始</button>
+        </div>
+        <div class="fields-wrap">
+          <button class="btn" id="fields-btn" aria-expanded="false">字段 <span class="count" id="fields-count">0</span></button>
+          <div class="fields-panel" id="fields-panel"></div>
+        </div>
+        <button class="btn" id="export-btn">导出 CSV</button>
+      </div>
+    </div>
+    <div class="table-scroll">
+      <table id="tbl">
+        <thead></thead>
+        <tbody></tbody>
+        <tfoot></tfoot>
+      </table>
+    </div>
+    <div class="footnote" id="footnote"></div>
+  </section>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="data/dashboard_data.js"></script>
+<script>
+(function () {
+  "use strict";
+  const DATA = window.DASHBOARD_DATA;
+  if (!DATA) { document.body.innerHTML = "<p style='padding:24px'>未找到 data/dashboard_data.js，请先运行 scripts/extract.py</p>"; return; }
+
+  const SHEETS = DATA.sheets;
+  const ORDER = (key) => (DATA.meta.dims[key] || {}).order || null;
+  const PALETTE = ["#C15F3C", "#6E8B74", "#7E7BA6", "#B08A4F", "#8C6A7A"];
+  const COLOR_BY_NAME = { "小学": "#C15F3C", "常规": "#C15F3C", "初中": "#6E8B74", "LLM": "#6E8B74", "高中": "#7E7BA6", "WB": "#7E7BA6" };
+  const STORE_KEY = "mubiao.27.dashboard.v1";
+  const SEASON_ORDER = ["寒", "春", "暑", "秋"];
+
+  /* ------------------------------ state ------------------------------ */
+  const saved = readStore();
+  const state = {
+    tab: (saved && SHEETS[saved.tab]) ? saved.tab : "agg",
+    theme: (saved && saved.theme) || "light",
+    compact: saved ? saved.compact !== false : true,
+    tabState: {}
+  };
+
+  function readStore() {
+    try { return JSON.parse(localStorage.getItem(STORE_KEY) || "null"); } catch (e) { return null; }
+  }
+  function saveStore() {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify({
+        tab: state.tab, theme: state.theme, compact: state.compact,
+        tabState: state.tabState
+      }));
+    } catch (e) { /* 隐私模式忽略 */ }
+  }
+
+  Object.keys(SHEETS).forEach((k) => {
+    const s = SHEETS[k];
+    const fromStore = (saved && saved.tabState && saved.tabState[k]) || {};
+    const groupable = s.groupable_dims || s.dims.filter((d) => !(DATA.meta.dims[d] || {}).date);
+    state.tabState[k] = {
+      filters: Object.assign({}, fromStore.filters || {}),
+      dims: pick(fromStore.dims, s.default_dims, (d) => groupable.includes(d)),
+      fields: pick(fromStore.fields, s.default_fields, (d) => columnKeys(s).includes(d)),
+      sort: fromStore.sort || defaultSort(k),
+      hiddenSeries: fromStore.hiddenSeries || [],
+      chartMetric: fromStore.chartMetric || defaultChartMetric(k),
+      range: fromStore.range || null
+    };
+    s._groupable = groupable;
+    s._base = s.rows.filter((r) => !r.is_total && !r.is_summary);
+  });
+
+  function pick(arr, fallback, valid) {
+    if (!Array.isArray(arr) || !arr.length) return fallback.slice();
+    const out = arr.filter(valid);
+    return out.length ? out : fallback.slice();
+  }
+  function columnKeys(s) {
+    const metricKeys = s.fields.map((f) => f.key);
+    const dimKeys = s.dims;
+    const all = k(s) === "volume"
+      ? ["学部", "学季", "期次", "流量进量时间", "流量停量时间", "开课时间", "结课时间", ...metricKeys]
+      : [...dimKeys, ...metricKeys];
+    return all;
+  }
+  function k(sheet) { return Object.keys(SHEETS).find((x) => SHEETS[x] === sheet); }
+  function defaultSort(tab) {
+    if (tab === "agg") return { key: "例子量", dir: "desc" };
+    if (tab === "quarter") return { key: "学季", dir: "asc" };
+    return { key: "开课时间", dir: "asc" };
+  }
+  function defaultChartMetric(tab) {
+    return tab === "volume" ? "招生总量" : "例子量";
+  }
+
+  /* ------------------------------ helpers ------------------------------ */
+  const el = (tag, cls, txt) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (txt != null) n.textContent = txt;
+    return n;
+  };
+  const cur = () => SHEETS[state.tab];
+  const curState = () => state.tabState[state.tab];
+
+  function num(v) { return (typeof v === "number" && isFinite(v)) ? v : null; }
+  const fmtInt = (v) => Math.round(v).toLocaleString("en-US");
+  function compactCount(v) {
+    const a = Math.abs(v);
+    if (a >= 1e8) return (v / 1e8).toFixed(2) + "亿";
+    if (a >= 1e4) return (v / 1e4).toFixed(1) + "万";
+    return fmtInt(v);
+  }
+  function compactMoney(v) {
+    const a = Math.abs(v);
+    if (a >= 1e8) return (v / 1e8).toFixed(2) + "亿";
+    if (a >= 1e4) return (v / 1e4).toFixed(0) + "万";
+    return fmtInt(v);
+  }
+  function axisUnit(yMax, field) {
+    if (!field) return { div: 1, suffix: "" };
+    if (field.unit !== "count" && field.unit !== "money" && field.unit !== "money_signed") return { div: 1, suffix: "" };
+    const a = Math.abs(yMax);
+    if (a >= 1e8) return { div: 1e8, suffix: "亿" };
+    if (a >= 1e4) return { div: 1e4, suffix: "万" };
+    return { div: 1, suffix: "" };
+  }
+  function fmtAxis(v, field, unit) {
+    if (v == null || !isFinite(v)) return "—";
+    if (unit.div === 1) return fmtInt(v);
+    const n = v / unit.div;
+    if (n === 0) return "0";
+    const r = Math.round(n * 100) / 100;
+    return String(r) + unit.suffix;
+  }
+  function fmtValue(v, field, compact) {
+    if (v == null || !isFinite(v)) return "—";
+    const dec = field.dec == null ? 0 : field.dec;
+    switch (field.unit) {
+      case "count": return compact ? compactCount(v) : fmtInt(v);
+      case "money":
+      case "money_signed": return compact ? compactMoney(v) : fmtInt(v);
+      case "yuan": return fmtInt(v);
+      case "ratio": return v.toFixed(dec);
+      case "pct": return (v * 100).toFixed(dec) + "%";
+      default: return String(v);
+    }
+  }
+  function precise(v, field) {
+    if (v == null || !isFinite(v)) return "";
+    if (field.unit === "pct") return (v * 100).toFixed(4);
+    if (field.unit === "ratio") return v.toFixed(4);
+    return String(Math.round(v * 100) / 100);
+  }
+  function fieldDef(s, key) { return s.fields.find((f) => f.key === key); }
+  function isMetric(s, key) { return !!fieldDef(s, key); }
+
+  function computeField(rows, field) {
+    if (field.kind === "sum") {
+      let sum = 0, any = false;
+      for (const r of rows) { const v = num(r[field.key]); if (v != null) { sum += v; any = true; } }
+      return any ? sum : null;
+    }
+    if (field.kind === "weighted") {
+      let sw = 0, sv = 0, any = false;
+      for (const r of rows) {
+        const w = num(r[field.weight]), v = num(r[field.key]);
+        if (w != null && v != null) { sw += w; sv += w * v; any = true; }
+      }
+      return (any && sw) ? sv / sw : null;
+    }
+    if (field.kind === "ratio") {
+      const n = computeField(rows, fieldDef(SHEETS.agg, field.num) || { key: field.num, kind: "sum" });
+      const d = computeField(rows, fieldDef(SHEETS.agg, field.den) || { key: field.den, kind: "sum" });
+      return (n != null && d) ? n / d : null;
+    }
+    return null;
+  }
+
+  function dimOrder(key) {
+    if (key === "学季") return null;
+    return ORDER(key);
+  }
+  function cmpDim(a, b, key) {
+    if (a == null && b == null) return 0;
+    if (a == null) return 1;
+    if (b == null) return -1;
+    const ord = dimOrder(key);
+    if (ord) {
+      const ia = ord.indexOf(String(a)), ib = ord.indexOf(String(b));
+      if (ia !== ib) return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+    }
+    if (key === "学季") {
+      const pa = seasonKey(a), pb = seasonKey(b);
+      if (pa !== pb) return pa - pb;
+    }
+    if (key === "期次") {
+      const pa = periodKey(a), pb = periodKey(b);
+      if (pa !== pb) return pa - pb;
+    }
+    return String(a).localeCompare(String(b), "zh-CN");
+  }
+  function seasonKey(v) {
+    const s = String(v || "");
+    const m = s.match(/^(?:(\d{4}))?(寒|春|暑|秋)$/);
+    if (!m) return 999;
+    return (m[1] ? +m[1] : 0) * 10 + SEASON_ORDER.indexOf(m[2]);
+  }
+  function periodKey(v) {
+    const s = String(v || "");
+    const m = s.match(/^([^\d]*)(\d+)/);
+    const season = m ? SEASON_ORDER.indexOf(m[1].replace(/^\d{4}/, "")) : 9;
+    const n = m ? +m[2] : 9999;
+    return season * 10000 + n;
+  }
+
+  /* ------------------------------ filters ------------------------------ */
+  function filterOptions(s, key) {
+    const vals = new Set();
+    s._base.forEach((r) => { const v = r[key]; if (v != null && v !== "") vals.add(v); });
+    return Array.from(vals).sort((a, b) => cmpDim(a, b, key));
+  }
+
+  function applyFilters(s, st) {
+    const active = Object.keys(st.filters).filter((key) => (st.filters[key] || []).length);
+    let rows = s._base;
+    if (active.length) {
+      rows = rows.filter((r) => active.every((key) => {
+        const sel = st.filters[key];
+        return sel.includes(r[key]);
+      }));
+    }
+    const range = st.range;
+    if (range && (range.from || range.to)) {
+      rows = rows.filter((r) => {
+        const d = r["开课时间"];
+        if (!d) return false;
+        if (range.from && d < range.from) return false;
+        if (range.to && d > range.to) return false;
+        return true;
+      });
+    }
+    return rows;
+  }
+
+  function renderToolbar() {
+    const s = cur(), st = curState(), bar = document.getElementById("toolbar");
+    bar.innerHTML = "";
+    (s.dims || []).forEach((key) => {
+      if ((DATA.meta.dims[key] || {}).date) return;
+      bar.appendChild(multiSelect(key, filterOptions(s, key)));
+    });
+    if (k(s) === "volume") {
+      const fld = el("div", "fld");
+      fld.appendChild(el("label", null, "开课时间"));
+      const wrap = el("div", "range");
+      const from = el("input", "date-in"); from.type = "date"; from.id = "range-from";
+      from.name = "range-from"; from.setAttribute("aria-label", "开课时间起始"); from.title = "开课时间起始";
+      from.value = (st.range && st.range.from) || "";
+      const to = el("input", "date-in"); to.type = "date"; to.id = "range-to";
+      to.name = "range-to"; to.setAttribute("aria-label", "开课时间截止"); to.title = "开课时间截止";
+      to.value = (st.range && st.range.to) || "";
+      const onChange = () => {
+        st.range = { from: from.value || "", to: to.value || "" };
+        saveStore(); renderAll();
+      };
+      from.onchange = onChange; to.onchange = onChange;
+      wrap.append(from, el("span", null, "至"), to);
+      fld.appendChild(wrap);
+      bar.appendChild(fld);
+    }
+    const spacer = el("div", "spacer"); bar.appendChild(spacer);
+    const reset = el("button", "btn", "重置筛选");
+    reset.onclick = () => {
+      state.tabState[state.tab].filters = {};
+      state.tabState[state.tab].range = null;
+      saveStore(); renderAll(); toast("已重置筛选");
+    };
+    bar.appendChild(reset);
+  }
+
+  function multiSelect(key, options) {
+    const st = curState();
+    const wrap = el("div", "fld");
+    wrap.appendChild(el("label", null, key));
+    const ms = el("div", "ms");
+    const btn = el("button", "ms-trigger");
+    btn.type = "button"; btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-label", key + " 筛选");
+    const panel = el("div", "ms-panel");
+
+    const drawTrigger = () => {
+      const sel = st.filters[key] || [];
+      btn.innerHTML = "";
+      if (!sel.length) { btn.appendChild(el("span", "ph", "全部")); }
+      else { btn.appendChild(document.createTextNode(sel.join("、"))); }
+      btn.title = sel.length ? sel.join("、") : "全部";
+    };
+    drawTrigger();
+
+    const search = el("input", "ms-search");
+    search.type = "search"; search.placeholder = "搜索" + key; search.setAttribute("aria-label", "搜索" + key); search.name = "filter-search-" + key;
+    const actions = el("div", "ms-actions");
+    const selAll = el("button", "link-btn", "全选搜索结果");
+    const clear = el("button", "link-btn", "清空");
+    selAll.type = "button"; clear.type = "button";
+    actions.append(selAll, clear);
+
+    const list = el("div", "ms-list");
+
+    const renderList = () => {
+      const q = search.value.trim().toLowerCase();
+      const sel = new Set(st.filters[key] || []);
+      list.innerHTML = "";
+      const matched = options.filter((o) => !q || String(o).toLowerCase().includes(q));
+      if (!matched.length) { list.appendChild(el("div", "ms-empty", "无匹配选项")); }
+      selAll.disabled = !matched.length;
+      clear.disabled = !(st.filters[key] || []).length;
+      matched.forEach((o) => {
+        const lab = el("label", "ms-opt");
+        const cb = document.createElement("input");
+        cb.type = "checkbox"; cb.checked = sel.has(o); cb.value = String(o); cb.name = "filter-" + key; cb.setAttribute("aria-label", key + "：" + o);
+        cb.onchange = () => {
+          const arr = new Set(st.filters[key] || []);
+          if (cb.checked) arr.add(o); else arr.delete(o);
+          st.filters[key] = Array.from(arr);
+          saveStore(); drawTrigger(); renderList(); renderAll(false);
+        };
+        lab.append(cb, document.createTextNode(String(o)));
+        list.appendChild(lab);
+      });
+    };
+    renderList();
+
+    search.oninput = renderList;
+    selAll.onclick = () => {
+      const q = search.value.trim().toLowerCase();
+      const arr = new Set(st.filters[key] || []);
+      options.filter((o) => !q || String(o).toLowerCase().includes(q)).forEach((o) => arr.add(o));
+      st.filters[key] = Array.from(arr);
+      saveStore(); drawTrigger(); renderList(); renderAll(false);
+    };
+    clear.onclick = () => {
+      st.filters[key] = [];
+      saveStore(); drawTrigger(); renderList(); renderAll(false);
+    };
+
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      const open = panel.classList.contains("open");
+      document.querySelectorAll(".ms-panel.open").forEach((p) => p.classList.remove("open"));
+      document.querySelectorAll('.ms-trigger[aria-expanded="true"]').forEach((b) => b.setAttribute("aria-expanded", "false"));
+      if (!open) { panel.classList.add("open"); btn.setAttribute("aria-expanded", "true"); search.focus(); }
+    };
+    panel.onclick = (e) => e.stopPropagation();
+
+    ms.append(btn, panel);
+    panel.append(search, actions, list);
+    wrap.appendChild(ms);
+    return wrap;
+  }
+
+  /* ------------------------------ grouping ------------------------------ */
+  function buildGroups(s, st, rows) {
+    const dims = st.dims.filter((d) => s._groupable.includes(d));
+    const map = new Map();
+    rows.forEach((r) => {
+      const key = dims.map((d) => r[d] == null ? "" : r[d]).join("\u0001");
+      let g = map.get(key);
+      if (!g) { g = { dims: {}, rows: [], first: r }; dims.forEach((d) => g.dims[d] = r[d] == null ? null : r[d]); map.set(key, g); }
+      g.rows.push(r);
+    });
+    const groups = Array.from(map.values());
+    groups.forEach((g) => {
+      g.values = {};
+      s.fields.forEach((f) => { g.values[f.key] = computeField(g.rows, f); });
+    });
+    return { groups, dims };
+  }
+
+  function sortGroups(groups, st, s) {
+    const { key, dir } = st.sort || {};
+    if (!key) return groups;
+    const sign = dir === "desc" ? -1 : 1;
+    const isDim = s.dims.includes(key);
+    return groups.slice().sort((a, b) => {
+      let av, bv;
+      if (isDim) { av = a.dims[key]; bv = b.dims[key]; return sign * cmpDim(av, bv, key); }
+      av = a.values[key]; bv = b.values[key];
+      if (av == null && bv == null) return 0;
+      if (av == null) return 1;
+      if (bv == null) return -1;
+      return sign * (av - bv);
+    });
+  }
+
+  /* ------------------------------ kpi ------------------------------ */
+  function baseTotal(s, fieldKey) {
+    const f = fieldDef(s, fieldKey);
+    if (!f) return null;
+    return computeField(s._base, f);
+  }
+
+  function renderKpis(rows) {
+    const s = cur(), box = document.getElementById("kpis");
+    box.innerHTML = "";
+    const volTotal = baseTotal(s, "例子量");
+    const cards = [];
+
+    if (k(s) === "volume") {
+      const admission = computeField(rows, fieldDef(s, "招生总量"));
+      const regular = computeField(rows, fieldDef(s, "常规量级"));
+      const aTotal = baseTotal(s, "招生总量");
+      const rTotal = baseTotal(s, "常规量级");
+      cards.push({
+        label: "招生总量", value: admission, field: { unit: "count", dec: 0 },
+        sub: pctShare(admission, aTotal)
+      });
+      cards.push({
+        label: "常规量级", value: regular, field: { unit: "count", dec: 0 },
+        sub: pctShare(regular, rTotal)
+      });
+      cards.push({
+        label: "常规占比", value: (admission ? regular / admission : null),
+        field: { unit: "pct", dec: 2 }, sub: "常规量级 ÷ 招生总量"
+      });
+      cards.push({
+        label: "期次数", value: rows.length, field: { unit: "count", dec: 0 },
+        sub: "当前筛选范围"
+      });
+    } else {
+      const vol = computeField(rows, fieldDef(s, "例子量"));
+      const gmv = computeField(rows, fieldDef(s, "定档GMV"));
+      const beia = computeField(rows, fieldDef(s, "北A"));
+      const profit = computeField(rows, fieldDef(s, "北极星A利润"));
+      cards.push({ label: "例子量", value: vol, field: { unit: "count", dec: 0 }, sub: pctShare(vol, volTotal) });
+      cards.push({ label: "定档GMV", value: gmv, field: { unit: "money", dec: 0 }, sub: pctShare(gmv, baseTotal(s, "定档GMV")) });
+      cards.push({ label: "北A", value: beia, field: { unit: "ratio", dec: 1 }, sub: "按定档GMV加权" });
+      cards.push({
+        label: "北极星A利润", value: profit, field: { unit: "money_signed", dec: 0 },
+        sub: pctShare(profit, baseTotal(s, "北极星A利润")), neg: profit != null && profit < 0
+      });
+    }
+
+    cards.forEach((c) => {
+      const d = el("div", "kpi");
+      const top = el("div", "k");
+      top.append(el("span", null, c.label));
+      d.appendChild(top);
+      const v = el("div", "v" + (String(fmtValue(c.value, c.field, state.compact)).length > 7 ? " sm" : ""));
+      v.textContent = fmtValue(c.value, c.field, state.compact);
+      if (c.neg) v.classList.add("neg");
+      if (c.value != null) v.title = precise(c.value, c.field);
+      d.appendChild(v);
+      d.appendChild(el("div", "s", c.sub || ""));
+      box.appendChild(d);
+    });
+  }
+
+  function pctShare(part, total) {
+    if (part == null || total == null || !total) return "占全量 —";
+    const p = part / total;
+    if (!isFinite(p)) return "占全量 —";
+    if (p >= 0.9995) return "全量口径";
+    return "占全量 " + (p * 100).toFixed(1) + "%";
+  }
+
+  /* ------------------------------ chart ------------------------------ */
+  function renderChart(rows) {
+    const s = cur(), st = curState(), id = k(s);
+    const cfg = s.chart;
+    const axisBox = document.getElementById("chart-axis");
+    const scroll = document.getElementById("chart-scroll");
+    const legend = document.getElementById("legend");
+    const metricsBox = document.getElementById("chart-metrics");
+    axisBox.innerHTML = ""; scroll.innerHTML = ""; legend.innerHTML = ""; metricsBox.innerHTML = "";
+
+    const allMetrics = s.fields.filter((f) => cfg.x !== f.key);
+    if (!allMetrics.some((f) => f.key === st.chartMetric)) st.chartMetric = allMetrics[0].key;
+    allMetrics.forEach((f) => {
+      const b = el("button", null, f.key);
+      b.type = "button";
+      b.setAttribute("aria-pressed", String(f.key === st.chartMetric));
+      b.onclick = () => { st.chartMetric = f.key; saveStore(); renderChart(applyFilters(s, st)); };
+      metricsBox.appendChild(b);
+    });
+    const field = fieldDef(s, st.chartMetric);
+
+    document.getElementById("chart-title").textContent = field.key + " · " + cfg.x + " × " + cfg.series;
+    document.getElementById("chart-hint").textContent = field.kind === "sum" ? "堆叠柱" : "分组柱（不可相加的指标）";
+
+    // x categories
+    const xs = [];
+    const seenX = new Set();
+    rows.forEach((r) => {
+      const v = r[cfg.x];
+      if (v == null) return;
+      if (!seenX.has(v)) { seenX.add(v); xs.push(v); }
+    });
+    xs.sort((a, b) => cmpDim(a, b, cfg.x));
+
+    // series
+    const series = [];
+    const seenS = new Set();
+    rows.forEach((r) => {
+      const v = r[cfg.series];
+      if (v == null) return;
+      if (!seenS.has(v)) { seenS.add(v); series.push(v); }
+    });
+    series.sort((a, b) => cmpDim(a, b, cfg.series));
+    const hidden = new Set(st.hiddenSeries);
+    const activeSeries = series.filter((v) => !hidden.has(v));
+
+    // cells
+    const cell = (x, sv) => {
+      const sub = rows.filter((r) => r[cfg.x] === x && r[cfg.series] === sv);
+      return sub.length ? computeField(sub, field) : null;
+    };
+    const values = new Map();
+    xs.forEach((x) => activeSeries.forEach((sv) => values.set(x + "\u0001" + sv, cell(x, sv))));
+
+    const stacked = field.kind === "sum";
+    let maxV = 0, minV = 0;
+    xs.forEach((x) => {
+      if (stacked) {
+        let pos = 0, neg = 0;
+        activeSeries.forEach((sv) => {
+          const v = values.get(x + "\u0001" + sv);
+          if (v == null) return;
+          if (v >= 0) pos += v; else neg += v;
+        });
+        maxV = Math.max(maxV, pos); minV = Math.min(minV, neg);
+      } else {
+        activeSeries.forEach((sv) => {
+          const v = values.get(x + "\u0001" + sv);
+          if (v == null) return;
+          maxV = Math.max(maxV, v); minV = Math.min(minV, v);
+        });
+      }
+    });
+    if (maxV === 0 && minV === 0) { scroll.appendChild(el("div", "empty", "当前筛选无数据")); renderLegend(); return; }
+
+    const H = 250, padT = 14, padB = 26;
+    const plotH = H - padT - padB;
+    const avail = Math.max(360, (scroll.clientWidth || 900) - 2);
+    const colW = id === "volume" ? 26 : Math.max(96, Math.min(220, 760 / Math.max(xs.length, 1)));
+    const W = Math.max(xs.length * colW + (id === "volume" ? 20 : 0), 320);
+    const canvasW = Math.max(W, avail);
+    const tx = Math.max(0, (avail - W) / 2);
+    const scale = niceScale(minV, maxV, 4);
+    const yMin = scale.min, yMax = scale.max;
+    const span = yMax - yMin || 1;
+    const y = (v) => padT + plotH - ((v - yMin) / span) * plotH;
+    const zeroY = y(Math.max(yMin, Math.min(yMax, 0)));
+
+    const tickVals = [];
+    for (let v = yMin; v <= yMax + scale.step * 1e-6; v += scale.step) tickVals.push(Math.round(v * 1e6) / 1e6);
+
+    // axis svg (fixed)
+    const ax = svgEl("svg", { width: 52, height: H });
+    tickVals.forEach((tv) => {
+      const t = svgEl("text", {
+        x: 46, y: y(tv) + 3.5, "text-anchor": "end", "font-size": 10.5, fill: "var(--muted)",
+        class: "num"
+      });
+      t.textContent = fmtAxis(tv, field, axisUnit(Math.max(Math.abs(yMax), Math.abs(yMin)), field));
+      ax.appendChild(t);
+    });
+    axisBox.appendChild(ax);
+
+    // plot svg
+    const plot = svgEl("svg", { width: canvasW, height: H, role: "img", "aria-label": field.key + " 图表" });
+    tickVals.forEach((tv) => {
+      plot.appendChild(svgEl("line", {
+        x1: 0, x2: canvasW, y1: y(tv), y2: y(tv), stroke: tv === 0 ? "var(--border-strong)" : "var(--grid)", "stroke-width": 1
+      }));
+    });
+    if (yMin < 0) {
+      plot.appendChild(svgEl("line", { x1: 0, x2: canvasW, y1: zeroY, y2: zeroY, stroke: "var(--border-strong)", "stroke-width": 1 }));
+    }
+
+    const barW = stacked ? Math.min(56, colW * 0.5) : Math.max(4, Math.min(20, (colW * 0.66) / Math.max(activeSeries.length, 1)));
+    xs.forEach((x, xi) => {
+      const cx = tx + xi * colW + colW / 2;
+      if (stacked) {
+        let posBase = 0, negBase = 0;
+        activeSeries.forEach((sv, si) => {
+          const v = values.get(x + "\u0001" + sv);
+          if (v == null || v === 0) return;
+          const base = v >= 0 ? posBase : negBase;
+          const top = base + v;
+          const y1 = y(Math.max(base, top)), y2 = y(Math.min(base, top));
+          const rect = svgEl("rect", {
+            x: cx - barW / 2, y: y1, width: barW, height: Math.max(1, y2 - y1),
+            fill: colorOf(sv, si), rx: 1.5, opacity: .95
+          });
+          rect.appendChild(svgEl("title", {}, `${cfg.x}: ${x}\n${cfg.series}: ${sv}\n${field.key}: ${fmtValue(v, field, state.compact)}`));
+          plot.appendChild(rect);
+          if (v >= 0) posBase = top; else negBase = top;
+        });
+      } else {
+        const n = activeSeries.length;
+        activeSeries.forEach((sv, si) => {
+          const v = values.get(x + "\u0001" + sv);
+          if (v == null) return;
+          const x0 = cx - (n * barW) / 2 + si * barW;
+          const y1 = y(Math.max(0, v)), y2 = y(Math.min(0, v));
+          const rect = svgEl("rect", {
+            x: x0, y: y1, width: Math.max(2, barW - 2), height: Math.max(1, y2 - y1),
+            fill: colorOf(sv, si), rx: 1.5, opacity: .95
+          });
+          rect.appendChild(svgEl("title", {}, `${cfg.x}: ${x}\n${cfg.series}: ${sv}\n${field.key}: ${fmtValue(v, field, state.compact)}`));
+          plot.appendChild(rect);
+        });
+      }
+      const step = Math.ceil((xs.length * 46) / W);
+      if (xi % Math.max(1, step) === 0) {
+        const t = svgEl("text", {
+          x: cx, y: H - 8, "text-anchor": "middle", "font-size": 10.5, fill: "var(--muted)"
+        });
+        t.textContent = labelOf(x, id);
+        plot.appendChild(t);
+      }
+    });
+    scroll.appendChild(plot);
+
+    // legend
+    function renderLegend() {
+      legend.innerHTML = "";
+      series.forEach((sv, si) => {
+        const b = el("button", "lg");
+        b.type = "button";
+        const on = !hidden.has(sv);
+        b.setAttribute("aria-pressed", String(on));
+        const dot = el("i"); dot.style.background = colorOf(sv, si);
+        b.append(dot, document.createTextNode(String(sv)));
+        b.onclick = () => {
+          if (hidden.has(sv)) hidden.delete(sv); else hidden.add(sv);
+          st.hiddenSeries = Array.from(hidden);
+          saveStore(); renderChart(applyFilters(s, st));
+        };
+        legend.appendChild(b);
+      });
+    }
+    renderLegend();
+  }
+
+  function labelOf(v, id) {
+    if (id === "volume" && typeof v === "string" && v.length === 10) return v.slice(5);
+    return String(v);
+  }
+  function colorOf(name, i) {
+    return COLOR_BY_NAME[name] || PALETTE[i % PALETTE.length];
+  }
+  function niceMax(v) {
+    if (v <= 0) return 1;
+    const mag = Math.pow(10, Math.floor(Math.log10(v)));
+    const n = v / mag;
+    const step = n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10;
+    return step * mag;
+  }
+  function niceScale(minV, maxV, target) {
+    if (maxV <= 0 && minV >= 0) return { min: 0, max: 1, step: 0.25 };
+    const span = (maxV - minV) || 1;
+    const raw = span / Math.max(1, target);
+    const mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    const n = raw / mag;
+    const mult = n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10;
+    const step = mult * mag;
+    const max = Math.ceil(maxV / step - 1e-9) * step;
+    const min = minV < 0 ? Math.floor(minV / step + 1e-9) * step : 0;
+    return { min, max: Math.max(max, min + step), step };
+  }
+  function niceMin(v) {
+    if (v >= 0) return 0;
+    const mag = Math.pow(10, Math.floor(Math.log10(-v)));
+    const n = -v / mag;
+    const step = n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10;
+    return -step * mag;
+  }
+  function svgEl(tag, attrs, text) {
+    const n = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    Object.keys(attrs || {}).forEach((a) => n.setAttribute(a, attrs[a]));
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  /* ------------------------------ table ------------------------------ */
+  function renderTable(rows) {
+    const s = cur(), st = curState();
+    const { groups } = buildGroups(s, st, rows);
+    const sorted = sortGroups(groups, st, s);
+    const cols = columnKeys(s).filter((key) => st.fields.includes(key));
+    const thead = document.querySelector("#tbl thead");
+    const tbody = document.querySelector("#tbl tbody");
+    const tfoot = document.querySelector("#tbl tfoot");
+    thead.innerHTML = ""; tbody.innerHTML = ""; tfoot.innerHTML = "";
+
+    const tr = document.createElement("tr");
+    cols.forEach((key) => {
+      const th = document.createElement("th");
+      const dim = s.dims.includes(key);
+      if (!dim) th.className = "num";
+      const b = el("button", null);
+      b.type = "button";
+      b.appendChild(el("span", null, key));
+      const arrow = el("span", "arrow", st.sort && st.sort.key === key ? (st.sort.dir === "asc" ? "▲" : "▼") : "▼");
+      b.appendChild(arrow);
+      if (st.sort && st.sort.key === key) th.setAttribute("aria-sort", st.sort.dir === "asc" ? "ascending" : "descending");
+      b.onclick = () => {
+        const dir = (st.sort && st.sort.key === key && st.sort.dir === "asc") ? "desc" : "asc";
+        st.sort = { key, dir };
+        saveStore(); renderAll(false);
+      };
+      th.appendChild(b);
+      tr.appendChild(th);
+    });
+    thead.appendChild(tr);
+
+    if (!sorted.length) {
+      const td = document.createElement("td");
+      td.colSpan = Math.max(cols.length, 1);
+      td.className = "empty";
+      td.textContent = "当前筛选无数据，试试放宽条件或重置筛选。";
+      const r = document.createElement("tr"); r.appendChild(td); tbody.appendChild(r);
+      document.getElementById("row-count").textContent = "0 行";
+      return;
+    }
+
+    sorted.forEach((g) => {
+      const r = document.createElement("tr");
+      if (Object.values(g.values).every((v) => v == null || v === 0)) r.className = "zero";
+      cols.forEach((key) => {
+        const td = document.createElement("td");
+        if (isMetric(s, key)) {
+          td.className = "num";
+          const f = fieldDef(s, key);
+          const v = g.values[key];
+          td.textContent = fmtValue(v, f, state.compact);
+          if (v != null) td.title = precise(v, f);
+          if (v != null && v < 0 && (f.unit === "money" || f.unit === "money_signed")) td.classList.add("neg");
+        } else {
+          td.className = "dim";
+          let v = g.dims[key];
+          let rng = null;
+          if (v == null && !(key in g.dims)) {
+            // 未参与分组的列：唯一值直接显示；日期类显示区间；其余破折号
+            const vals = Array.from(new Set(g.rows.map((x) => x[key]).filter((x) => x != null))).sort();
+            if (vals.length === 1) v = vals[0];
+            else if (vals.length > 1 && (DATA.meta.dims[key] || {}).date) rng = [vals[0], vals[vals.length - 1]];
+          }
+          if (rng) { td.textContent = rng[0] + " ~ " + rng[1]; td.title = rng[0] + " ~ " + rng[1]; }
+          else if (v == null) td.textContent = "—";
+          else if (key === "学部" || key === "渠道") { const sp = el("span", "tag", String(v)); td.appendChild(sp); }
+          else td.textContent = String(v);
+        }
+        r.appendChild(td);
+      });
+      tbody.appendChild(r);
+    });
+
+    // totals
+    const trow = document.createElement("tr");
+    cols.forEach((key, i) => {
+      const td = document.createElement("td");
+      if (i === 0) td.textContent = "合计";
+      else if (isMetric(s, key)) {
+        const f = fieldDef(s, key);
+        const v = computeField(rows, f);
+        td.className = "num";
+        td.textContent = fmtValue(v, f, state.compact);
+        if (v != null) td.title = precise(v, f);
+      }
+      trow.appendChild(td);
+    });
+    tfoot.appendChild(trow);
+
+    document.getElementById("row-count").textContent =
+      `${sorted.length} 组 · ${rows.length} 行源数据`;
+
+    const st2 = curState();
+    const groupTxt = st2.dims.length ? st2.dims.join(" / ") : "不分组";
+    document.getElementById("footnote").textContent =
+      `分组：${groupTxt}　·　合计行按当前筛选实时重算（不含原表汇总/总计行）　·　北A 按定档GMV加权，PV转化率与定档例产按分子分母重算`;
+  }
+
+  /* ------------------------------ fields panel ------------------------------ */
+  function renderFieldsPanel() {
+    const s = cur(), st = curState(), box = document.getElementById("fields-panel");
+    box.innerHTML = "";
+    document.getElementById("fields-count").textContent = `${st.fields.length}/${columnKeys(s).length}`;
+
+    const dims = columnKeys(s).filter((x) => !isMetric(s, x));
+    const metrics = s.fields.map((f) => f.key);
+
+    const addGroup = (title, keys, lockedKeys) => {
+      box.appendChild(el("h3", null, title));
+      const grid = el("div", "f-grid");
+      keys.forEach((key) => {
+        const locked = (lockedKeys || []).includes(key);
+        const lab = el("label", "f-opt" + (locked ? " locked" : ""));
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.setAttribute("aria-label", "显示字段：" + key);
+        cb.checked = st.fields.includes(key);
+        cb.disabled = locked || st.fields.length === 1 && st.fields.includes(key);
+        cb.onchange = () => {
+          const set = new Set(st.fields);
+          if (cb.checked) set.add(key); else set.delete(key);
+          st.fields = columnKeys(s).filter((x) => set.has(x));
+          if (s._groupable.includes(key)) {
+            const ds = new Set(st.dims);
+            if (cb.checked) ds.add(key); else ds.delete(key);
+            st.dims = s._groupable.filter((x) => ds.has(x));
+          }
+          saveStore(); renderToolbar(); renderFieldsPanel(); renderAll(false);
+        };
+        lab.append(cb, document.createTextNode(key));
+        grid.appendChild(lab);
+      });
+      box.appendChild(grid);
+    };
+
+    addGroup("维度（勾选决定分组行）", dims);
+    addGroup("指标", metrics);
+
+    const hint = el("div", "s");
+    hint.style.cssText = "font-size:11px;color:var(--muted);margin-top:10px;border-top:1px solid var(--border);padding-top:8px";
+    hint.textContent = "日期类维度只做展示，不参与分组。";
+    box.appendChild(hint);
+  }
+
+  /* ------------------------------ export ------------------------------ */
+  function exportCsv() {
+    const s = cur(), st = curState();
+    const rows = applyFilters(s, st);
+    const { groups } = buildGroups(s, st, rows);
+    const sorted = sortGroups(groups, st, s);
+    const cols = columnKeys(s).filter((key) => st.fields.includes(key));
+    const q = (v) => {
+      const t = String(v == null ? "" : v);
+      return /[",\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
+    };
+    const lines = [cols.map(q).join(",")];
+    sorted.forEach((g) => {
+      lines.push(cols.map((key) => {
+        if (isMetric(s, key)) {
+          const v = g.values[key];
+          if (v == null) return "";
+          const f = fieldDef(s, key);
+          if (f.unit === "pct") return (v * 100).toFixed(4);
+          if (f.unit === "ratio") return v.toFixed(4);
+          return String(Math.round(v * 100) / 100);
+        }
+        let v = g.dims[key];
+        if (v == null && !(key in g.dims)) {
+          const set = new Set(g.rows.map((x) => x[key]).filter((x) => x != null));
+          v = set.size === 1 ? Array.from(set)[0] : "";
+        }
+        return q(v);
+      }).join(","));
+    });
+    // 合计行
+    lines.push(cols.map((key, i) => {
+      if (i !== 0) {
+        if (isMetric(s, key)) {
+          const f = fieldDef(s, key), v = computeField(rows, f);
+          if (v == null) return "";
+          if (f.unit === "pct") return (v * 100).toFixed(4);
+          if (f.unit === "ratio") return v.toFixed(4);
+          return String(Math.round(v * 100) / 100);
+        }
+        return "";
+      }
+      return "合计";
+    }).join(","));
+
+    const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `${s.title}-${s.subtitle}-${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    toast(`已导出 ${sorted.length} 行`);
+  }
+
+  /* ------------------------------ tabs & theme ------------------------------ */
+  function renderTabs() {
+    const box = document.getElementById("tabs");
+    box.innerHTML = "";
+    Object.keys(SHEETS).forEach((key) => {
+      const s = SHEETS[key];
+      const b = el("button", "tab", s.subtitle);
+      b.type = "button";
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-selected", String(state.tab === key));
+      b.onclick = () => {
+        state.tab = key;
+        saveStore();
+        if (location.hash !== "#" + key) history.replaceState(null, "", "#" + key);
+        renderAll();
+      };
+      box.appendChild(b);
+    });
+  }
+
+  function renderAll(withToolbar = true) {
+    const s = cur(), st = curState();
+    if (withToolbar) { renderToolbar(); renderFieldsPanel(); }
+    const rows = applyFilters(s, st);
+    renderKpis(rows);
+    renderChart(rows);
+    renderTable(rows);
+    document.getElementById("src-note").textContent =
+      `${DATA.source} · ${s.sheet}`;
+    renderTabs();
+    document.querySelectorAll("#unit-toggle button").forEach((b) => {
+      b.setAttribute("aria-pressed", String(b.dataset.unit === (state.compact ? "compact" : "raw")));
+    });
+  }
+
+  /* ------------------------------ boot ------------------------------ */
+  document.documentElement.dataset.theme = state.theme;
+  const hash = (location.hash || "").replace("#", "");
+  if (SHEETS[hash]) state.tab = hash;
+
+  document.getElementById("theme-btn").onclick = () => {
+    state.theme = state.theme === "light" ? "dark" : "light";
+    document.documentElement.dataset.theme = state.theme;
+    saveStore(); renderAll(false);
+  };
+
+  document.getElementById("unit-toggle").onclick = (e) => {
+    const b = e.target.closest("button[data-unit]");
+    if (!b) return;
+    state.compact = b.dataset.unit === "compact";
+    saveStore(); renderAll(false);
+  };
+
+  document.getElementById("fields-btn").onclick = (e) => {
+    e.stopPropagation();
+    const p = document.getElementById("fields-panel");
+    p.classList.toggle("open");
+    e.currentTarget.setAttribute("aria-expanded", String(p.classList.contains("open")));
+  };
+  document.getElementById("fields-panel").onclick = (e) => e.stopPropagation();
+
+  document.getElementById("export-btn").onclick = exportCsv;
+
+  document.addEventListener("click", () => {
+    document.querySelectorAll(".ms-panel.open").forEach((p) => p.classList.remove("open"));
+    document.querySelectorAll('.ms-trigger[aria-expanded="true"]').forEach((b) => b.setAttribute("aria-expanded", "false"));
+    document.getElementById("fields-panel").classList.remove("open");
+    document.getElementById("fields-btn").setAttribute("aria-expanded", "false");
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      document.querySelectorAll(".ms-panel.open").forEach((p) => p.classList.remove("open"));
+      document.getElementById("fields-panel").classList.remove("open");
+    }
+  });
+
+  renderAll();
+
+  let toastTimer;
+  function toast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+  }
+  window.__dash = { state, SHEETS, applyFilters, buildGroups, computeField };
+})();
+</script>
+</body>
+</html>
