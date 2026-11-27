@@ -42,7 +42,6 @@ button{font-family:inherit;font-size:inherit;color:inherit}
 .top-in{max-width:1440px;margin:0 auto;padding:14px 20px 0;display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap}
 .brand{display:flex;align-items:baseline;gap:10px;padding-bottom:12px}
 .brand h1{font-family:var(--serif);font-weight:600;font-size:19px;letter-spacing:.01em;margin:0}
-.brand .src{color:var(--muted);font-size:11px}
 .tabs{display:flex;gap:2px;margin-left:auto}
 .tab{
   appearance:none;background:none;border:0;border-bottom:2px solid transparent;
@@ -129,7 +128,6 @@ button{font-family:inherit;font-size:inherit;color:inherit}
 .panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);margin-bottom:14px}
 .panel-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--border)}
 .panel-head h2{font-family:var(--serif);font-size:14px;font-weight:600;margin:0;letter-spacing:.01em}
-.panel-head .hint{font-size:11px;color:var(--muted)}
 .panel-head .right{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .body{padding:14px}
 
@@ -203,7 +201,6 @@ tfoot td{
   border-top:1px solid var(--border-strong);white-space:nowrap
 }
 .empty{padding:40px 14px;text-align:center;color:var(--muted);font-size:12.5px}
-.footnote{font-size:11px;color:var(--muted);padding:8px 14px;border-top:1px solid var(--border);display:flex;gap:14px;flex-wrap:wrap}
 
 /* toast */
 .toast{
@@ -228,7 +225,6 @@ tfoot td{
   <div class="top-in">
     <div class="brand">
       <h1>27 年经营标</h1>
-      <span class="src" id="src-note">本地看板</span>
     </div>
     <div class="tabs" role="tablist" id="tabs"></div>
     <button class="icon-btn" id="theme-btn" title="切换深色 / 浅色" aria-label="切换深色或浅色主题">◐</button>
@@ -242,7 +238,6 @@ tfoot td{
   <section class="panel">
     <div class="panel-head">
       <h2 id="chart-title">量级分布</h2>
-      <span class="hint" id="chart-hint"></span>
       <div class="right">
         <div class="seg" id="chart-metrics" role="group" aria-label="图表指标"></div>
       </div>
@@ -279,7 +274,6 @@ tfoot td{
         <tfoot></tfoot>
       </table>
     </div>
-    <div class="footnote" id="footnote"></div>
   </section>
 </div>
 
@@ -753,7 +747,6 @@ tfoot td{
     const field = fieldDef(s, st.chartMetric);
 
     document.getElementById("chart-title").textContent = field.key + " · " + cfg.x + " × " + cfg.series;
-    document.getElementById("chart-hint").textContent = field.kind === "sum" ? "堆叠柱" : "分组柱（不可相加的指标）";
 
     // x categories
     const xs = [];
@@ -1043,11 +1036,6 @@ tfoot td{
 
     document.getElementById("row-count").textContent =
       `${sorted.length} 组 · ${rows.length} 行源数据`;
-
-    const st2 = curState();
-    const groupTxt = st2.dims.length ? st2.dims.join(" / ") : "不分组";
-    document.getElementById("footnote").textContent =
-      `分组：${groupTxt}　·　合计行按当前筛选实时重算（不含原表汇总/总计行）　·　北A 按定档GMV加权，PV转化率与定档例产按分子分母重算`;
   }
 
   /* ------------------------------ fields panel ------------------------------ */
@@ -1177,8 +1165,6 @@ tfoot td{
     renderKpis(rows);
     renderChart(rows);
     renderTable(rows);
-    document.getElementById("src-note").textContent =
-      `${DATA.source} · ${s.sheet}`;
     renderTabs();
     document.querySelectorAll("#unit-toggle button").forEach((b) => {
       b.setAttribute("aria-pressed", String(b.dataset.unit === (state.compact ? "compact" : "raw")));
